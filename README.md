@@ -12,8 +12,19 @@ $ deno task dev
 
 ## Deploy
 
-Build production assets:
+The app is served from Cloudflare Workers at https://hp-gauge.raa0121.info/.
+Pushing to `master` deploys it through GitHub Actions, which needs the
+`CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` repository secrets.
+
+Build and run it in the local Workers runtime:
 
 ```
-$ deno task build
+$ deno task cf:dev
+```
+
+Build and deploy from your machine:
+
+```
+$ deno run -A npm:wrangler@^4 login
+$ deno task deploy
 ```
